@@ -14,18 +14,18 @@ import streamlit as st
 from google import genai
 
 # ============================ CÀI ĐẶT (sinh viên sửa ở đây) ============================
-TEN_CONG_TY = "StrideFit"
-TEN_BOT = "Stridey"
+TEN_CONG_TY = "Vietjet"
+TEN_BOT = "Vietjet-kun"
 TRANG_THAI = "Trợ lý AI · trả lời trong vài giây"
-LOI_CHAO = "Chào bạn, mình là Stridey, trợ lý AI của StrideFit. Mình giải đáp về đặt hàng, giao hàng, đổi trả và bảo hành."
+LOI_CHAO = "Xin chào Anh/Chị, em là Vietjet-kun, trợ lý AI của Vietjet. Em hỗ trợ giải đáp các thắc mắc về đặt vé, điều kiện vé, hành lý, thủ tục chuyến bay, đổi/hoàn vé."
 CAU_HOI_GOI_Y = [
-    "Mình có bao lâu để trả hàng?",
-    "Phí giao hàng bao nhiêu?",
-    "Đổi size có mất phí không?",
+    "Trẻ em dưới 2 tuổi đi máy bay cần giấy tờ gì?",
+    "Nếu bị lỡ chuyến bay, tôi có được đổi vé không?",
+    "Vé máy bay đã thanh toán nhưng chuyến bay bị Vietjet hủy thì tôi có được hoàn tiền không?",
 ]
 GOI_Y_O_NHAP = "Nhắn tin"
-HOTLINE = "1900 0000"
-MAU_CHU_DAO = "#0F6E5C"  # màu thương hiệu, mã hex; chữ trên bóng chat tự đổi trắng/đen cho dễ đọc
+HOTLINE = "1900 1886"
+MAU_CHU_DAO = "#ED1D24"  # màu thương hiệu, mã hex; chữ trên bóng chat tự đổi trắng/đen cho dễ đọc
 LOGO = "logo.png"  # tệp ảnh vuông cùng thư mục; nếu không có, ảnh đại diện là chữ cái đầu của công ty
 # =====================================================================================
 
@@ -48,7 +48,7 @@ def mau_chu_tren(mau_nen):
 assert mau_chu_tren("#0F6E5C") == "#ffffff" and mau_chu_tren("#F5C542") == "#111214"
 
 if not re.fullmatch(r"#[0-9A-Fa-f]{6}", MAU_CHU_DAO):  # mã màu gõ sai thì dùng màu mặc định
-    MAU_CHU_DAO = "#0F6E5C"
+    MAU_CHU_DAO = "#ED1D24"
 CO_LOGO = bool(LOGO) and (THU_MUC / LOGO).is_file()
 CHU_DAI_DIEN = html.escape(TEN_CONG_TY.strip()[:1].upper() or "?")
 MAU_CHU = mau_chu_tren(MAU_CHU_DAO)
